@@ -1,7 +1,11 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
-const JWT_SECRET = process.env.JWT_SECRET || "secret";
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  // Fail fast: never fall back to a guessable default secret.
+  throw new Error("JWT_SECRET environment variable is required");
+}
 
 export const protect = async (req, res, next) => {
   try {
